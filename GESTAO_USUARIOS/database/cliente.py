@@ -1,8 +1,17 @@
-CLIENTES = [
-   {"id":1, "nome": "VALDINAR", "Email": "teste@teste.com"},
-   {"id":2, "nome": "ALEXANDRE", "Email": "aaaaae@teste.com"},
-   {"id":3, "nome": "ATHOS", "Email": "bbbbb@teste.com"},
-   {"id":4, "nome": "JEAN", "Email": "cccc@teste.com"},
-   {"id":5, "nome": "ROBERTO", "Email": "dddd@teste.com"},
-   {"id":6, "nome": "MAGALHAES", "Email": "eeeee@teste.com"},
-]
+from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+CLIENTES = []
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+db = SQLAlchemy(model_class=Base)
+
+
+class Usuario(db.Model):
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome: Mapped[str] = mapped_column(nullable=False)
+    Email: Mapped[str]
